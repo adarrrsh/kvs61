@@ -1,0 +1,39 @@
+.home .headerContainer {
+  height: 20vh;
+  width: 100vw;
+}
+
+.home h1 {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  color: white;
+  font-size: 3.6em;
+  font-weight: 500;
+}
+
+.home h2 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.home .listOfCards {
+  width: 100vw;
+  min-height: 80vh;
+  display: flex;
+  gap: 2vw;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.home .card {
+  min-width: 30vw;
+  height: 35vh;
+  border: 0.9vw solid white;
+  border-radius: 0.375rem;
+}
+
+.home .card > img,
+.home .card > video {
+  width: 28vw;
+}

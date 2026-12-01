@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+/* In the base layer so Tailwind utilities (p-4, m-2, …) can override it. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* ---------- Shared card ---------- */
+.card {
+  position: relative;
+  background-color: azure;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.card > .textContainer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.card > img,
+.card > video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  max-width: none;
+}
+
+h5 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2em;
+  color: white;
+}
+
+.headerContainer > img {
+  height: 100%;
+  width: auto;
+}

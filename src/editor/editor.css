@@ -1,0 +1,164 @@
+/* Overlays shown only inside the admin canvas (classes are never rendered on the public site). */
+
+.edit-canvas {
+  padding-top: 56px; /* room for the fixed toolbar */
+  min-height: 100vh;
+}
+
+/* ---- rows / drop zones ---- */
+.edit-section {
+  position: relative;
+  outline: 2px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: 6px;
+  border-radius: 4px;
+  transition: outline-color 0.15s, background-color 0.15s;
+}
+.edit-section.is-over {
+  outline-color: #5eead4;
+  background-color: rgba(94, 234, 212, 0.1);
+}
+.edit-section.is-empty {
+  min-height: 110px;
+  min-width: 220px;
+  align-items: center;
+  justify-content: center;
+}
+.edit-section-label,
+.edit-add {
+  position: absolute;
+  top: -20px;
+  z-index: 6;
+  font: 600 11px/1 system-ui, sans-serif;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.edit-section-label {
+  left: 4px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.8);
+  pointer-events: none;
+}
+.edit-add {
+  right: 4px;
+  color: #fff;
+  background: #0f766e;
+  border: 0;
+  cursor: pointer;
+}
+.edit-add:hover {
+  background: #115e59;
+}
+.edit-empty-hint {
+  color: rgba(255, 255, 255, 0.75);
+  font: 13px system-ui, sans-serif;
+  padding: 12px;
+  text-align: center;
+}
+
+/* ---- cards ---- */
+.edit-card {
+  cursor: grab;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.15s;
+  touch-action: none;
+}
+.edit-card:active {
+  cursor: grabbing;
+}
+.edit-card:hover {
+  outline-color: rgba(94, 234, 212, 0.7);
+}
+.edit-card.is-selected {
+  outline-color: #2dd4bf;
+  outline-width: 4px;
+}
+.edit-card.is-file-over {
+  outline-color: #facc15;
+}
+.edit-card.is-hidden > :not(.edit-badge):not(.edit-overlay) {
+  opacity: 0.35;
+}
+.edit-card iframe,
+.edit-card video,
+.edit-card img {
+  pointer-events: none; /* so embeds don't swallow clicks/drags */
+}
+.edit-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  background: #0f172a;
+  color: #fff;
+  font: 600 11px/1 system-ui, sans-serif;
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+.edit-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 118, 110, 0.85);
+  color: #fff;
+  font: 600 14px system-ui, sans-serif;
+}
+
+/* ---- inline text + logos ---- */
+.edit-text {
+  cursor: text;
+  border-radius: 4px;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+}
+.edit-text:hover {
+  outline-color: rgba(255, 255, 255, 0.6);
+}
+.edit-text:focus {
+  outline: 2px solid #2dd4bf;
+}
+.edit-img {
+  cursor: pointer;
+  outline: 2px dashed transparent;
+  outline-offset: 3px;
+}
+.edit-img:hover {
+  outline-color: rgba(255, 255, 255, 0.6);
+}
+.edit-img.is-file-over {
+  outline: 3px solid #facc15;
+}
+
+/* ---- drag ghost ---- */
+.edit-ghost {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  outline: 3px solid #2dd4bf;
+  cursor: grabbing;
+  font: 600 13px system-ui, sans-serif;
+  color: #0f172a;
+}
+.edit-ghost > div {
+  width: 90px;
+  height: 56px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e2e8f0;
+}
+.edit-ghost > div > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}

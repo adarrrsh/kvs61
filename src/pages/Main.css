@@ -1,0 +1,24 @@
+/* Shared by the Main and MainTriangle pages */
+.main-layout .headerContainer {
+  height: 15vh;
+  width: 100vw;
+  max-width: 90%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.main-layout h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.main-layout .card {
+  min-width: 30vw;
+  height: 160px;
+  margin: 1vw;
+}
+
+.main-layout .card > img,
+.main-layout .card > video {
+  width: 30vw;
+}

@@ -1,0 +1,61 @@
+{
+  "home": {
+    "title": "Glorious Years of Excellence",
+    "subtitle": "KVS Web Portals at a Glance",
+    "background": "#009990",
+    "leftLogo": "logo.png",
+    "rightLogo": "pmshri.png",
+    "cards": [
+      { "id": "h1", "title": "Online Admission", "href": "https://oladashboard.kvs.gov.in/", "mediaType": "image", "mediaSrc": "OLA.png", "visible": true },
+      { "id": "h2", "title": "TARA App", "href": "https://www.taralit.com/", "mediaType": "image", "mediaSrc": "APP.png", "visible": true },
+      { "id": "h3", "title": "KVS PM e-Vidya Channel", "href": "https://www.youtube.com/@KVS_PMeVIDYA/videos", "mediaType": "youtube", "mediaSrc": "https://www.youtube.com/embed/iW5fTZDdZgE", "visible": true },
+      { "id": "h4", "title": "Online Transfer Portal", "href": "https://kvsonlinetransfer.kvs.gov.in/#/", "mediaType": "video", "mediaSrc": "emp.mp4", "visible": true },
+      { "id": "h5", "title": "Online Student Fee Portal", "href": "https://epay.unionbankofindia.co.in/kvsfcs/kvlogin.aspx", "mediaType": "video", "mediaSrc": "salary.mp4", "visible": true },
+      { "id": "h6", "title": "Online Salary Portal", "href": "https://epay.unionbankofindia.co.in/kvfms/GUIs/Login.aSPX", "mediaType": "image", "mediaSrc": "salary.png", "visible": true },
+      { "id": "h7", "title": "Zonal Institute of Education & Training", "href": "https://zietmysore.kvs.gov.in/en/", "mediaType": "video", "mediaSrc": "ZIET-MYSORE.mov", "visible": false },
+      { "id": "h8", "title": "KVS Regional Office Website", "href": "https://rodelhi.kvs.gov.in/", "mediaType": "video", "mediaSrc": "KVS-RO.mov", "visible": false },
+      { "id": "h9", "title": "PIMS Portal", "href": "https://pis.kvs.gov.in/", "mediaType": "image", "mediaSrc": "pims.jpeg", "visible": false },
+      { "id": "h10", "title": "KVS Sports Portal", "href": "https://sports.kvsindia.in/", "mediaType": "video", "mediaSrc": "sports.mp4", "visible": false },
+      { "id": "h11", "title": "E-Library Blog", "href": "https://libkvd5s1.blogspot.com/2023/11/2023.html", "mediaType": "video", "mediaSrc": "lib.mp4", "visible": false },
+      { "id": "h12", "title": "KV Sangathan Website", "href": "https://kvsangathan.nic.in/", "mediaType": "video", "mediaSrc": "sang.mp4", "visible": false },
+      { "id": "h13", "title": "Regional Office Website", "href": "https://roernakulam.kvs.gov.in/", "mediaType": "video", "mediaSrc": "ro.mp4", "visible": false },
+      { "id": "h14", "title": "KVS GIS Portal", "href": "https://kvsgis.nic.in/gis/", "mediaType": "image", "mediaSrc": "gis.jpeg", "visible": false }
+    ]
+  },
+  "main": {
+    "subtitle": "KVS Web Portals at a Glance",
+    "background": "#352b50",
+    "leftLogo": "logo.png",
+    "rightLogo": "logo.png",
+    "topRow": [
+      { "id": "m1", "title": "Zonal Institute of Education & Training, Mysuru", "href": "https://zietmysore.kvs.gov.in/en/", "mediaType": "video", "mediaSrc": "ZIET-MYSORE.mov", "visible": true },
+      { "id": "m2", "title": "Kendriya Vidyalaya Sangathan", "href": "https://kvsangathan.nic.in/", "mediaType": "video", "mediaSrc": "KVS-WEBSITE.mov", "visible": true },
+      { "id": "m3", "title": "Kendriya Vidyalaya Delhi Region", "href": "https://rodelhi.kvs.gov.in/", "mediaType": "video", "mediaSrc": "KVS-RO.mov", "visible": true }
+    ],
+    "center": [
+      { "id": "m4", "title": "KVS SAMAGAM PORTAL", "href": "https://samagam.kvsangathan.co.in/", "mediaType": "image", "mediaSrc": "KVS-SAMAGAM.png", "visible": true }
+    ],
+    "bottomRow": [
+      { "id": "m5", "title": "KVS ADMISSION PORTAL", "href": "https://oladashboard.kvs.gov.in/login.html", "mediaType": "image", "mediaSrc": "ola.jpeg", "visible": true },
+      { "id": "m6", "title": "KVS TRANSFER PORTAL", "href": "https://kvsonlinetransfer.kvs.gov.in/school", "mediaType": "image", "mediaSrc": "KVS-TRANSFER.png", "visible": true },
+      { "id": "m7", "title": "", "href": "https://www.youtube.com/@KVS_PMeVIDYA/videos", "mediaType": "youtube", "mediaSrc": "https://www.youtube.com/embed/sxzR5CFzI8s", "visible": true }
+    ]
+  },
+  "mainTriangle": {
+    "background": "#352b50",
+    "leftLogo": "kvs_logo.png",
+    "rightLogo": "PM-SHRI-LOGO.jpg",
+    "center": [
+      { "id": "t1", "title": "KVS SAMAGAM PORTAL", "href": "https://app.kvs.gov.in/", "mediaType": "image", "mediaSrc": "SAMAGAM.png", "visible": true }
+    ],
+    "topRow": [
+      { "id": "t2", "title": "Zonal Institute of Education & Training, Mysuru", "href": "https://zietmysore.kvs.gov.in/en/", "mediaType": "video", "mediaSrc": "ZIET-MYSORE.mov", "visible": true },
+      { "id": "t3", "title": "Kendriya Vidyalaya Sangathan", "href": "https://kvsangathan.nic.in/", "mediaType": "video", "mediaSrc": "KVS-WEBSITE.mov", "visible": true }
+    ],
+    "bottomRow": [
+      { "id": "t4", "title": "KVS ADMISSION PORTAL", "href": "https://oladashboard.kvs.gov.in/login.html", "mediaType": "image", "mediaSrc": "ola.jpeg", "visible": true },
+      { "id": "t5", "title": "KVS TRANSFER PORTAL", "href": "https://kvsonlinetransfer.kvs.gov.in/school", "mediaType": "image", "mediaSrc": "KVS-TRANSFER.png", "visible": true },
+      { "id": "t6", "title": "Kendriya Vidyalaya Delhi Region", "href": "https://rodelhi.kvs.gov.in/", "mediaType": "video", "mediaSrc": "KVS-RO.mov", "visible": true }
+    ]
+  }
+}
