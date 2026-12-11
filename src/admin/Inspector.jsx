@@ -98,6 +98,14 @@ function CardPanel({ card, page, editor }) {
         </div>
       )}
 
+      {card.mediaType === 'video' && (
+        <div>
+          <label className={label}>Cover image (shown until tapped)</label>
+          <LogoField value={card.poster || ''} onChange={(poster) => set({ poster })} onError={editor.onError} />
+          <p className="mt-1 text-xs text-slate-400">Leave empty to show the video's first frame.</p>
+        </div>
+      )}
+
       {page.sections.length > 1 && (
         <div>
           <label className={label}>Row</label>
@@ -181,7 +189,7 @@ function LogoField({ value, onChange, onError }) {
   };
   return (
     <div className="flex items-center gap-2">
-      <img src={asset(value)} alt="" className="h-10 w-10 shrink-0 rounded border border-slate-200 bg-slate-50 object-contain" />
+      <img src={value ? asset(value) : undefined} alt="" className="h-10 w-10 shrink-0 rounded border border-slate-200 bg-slate-50 object-contain" />
       <input className={input} value={value} onChange={(e) => onChange(e.target.value)} />
       <FilePicker accept="image/*" busy={busy} onFile={pick} />
     </div>

@@ -8,36 +8,77 @@ import { sanitizeContent } from './validate.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(__dirname, 'data');
-const DATA_FILE = path.join(DATA_DIR, 'content.json');
+// Everything the site saves lives in one folder on disk (outside server/, so the
+// dev file-watcher doesn't restart the server on every save). Survives restarts.
+const STORAGE_DIR = path.resolve(ROOT, process.env.STORAGE_DIR || 'storage');
+const DATA_FILE = path.join(STORAGE_DIR, 'content.json'); // published pages
+const DRAFT_FILE = path.join(STORAGE_DIR, 'draft.json'); // editor work not yet published
+const SECRET_FILE = path.join(STORAGE_DIR, '.session-secret');
+const UPLOAD_DIR = path.join(STORAGE_DIR, 'uploads');
 const DEFAULT_FILE = path.join(ROOT, 'src', 'data', 'defaultContent.json');
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
 const DIST_DIR = path.join(ROOT, 'dist');
 
 const PORT = Number(process.env.PORT) || 3001;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-// If no secret is configured, a random one is used (logins reset when the server restarts).
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+// One-time move of data saved by older versions (server/data, server/uploads).
+for (const [from, to] of [
+  [path.join(__dirname, 'data', 'content.json'), DATA_FILE],
+  [path.join(__dirname, 'uploads'), UPLOAD_DIR],
+]) {
+  if (!fs.existsSync(from)) continue;
+  if (fs.statSync(from).isDirectory()) {
+    for (const f of fs.readdirSync(from)) if (!fs.existsSync(path.join(to, f))) fs.renameSync(path.join(from, f), path.join(to, f));
+  } else if (!fs.existsSync(to)) fs.renameSync(from, to);
+}
+
+// Without a configured secret, keep a generated one on disk so logins survive restarts.
+function loadSecret() {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  try {
+    const s = fs.readFileSync(SECRET_FILE, 'utf8').trim();
+    if (s) return s;
+  } catch {}
+  const s = crypto.randomBytes(32).toString('hex');
+  fs.writeFileSync(SECRET_FILE, s, { mode: 0o600 });
+  return s;
+}
+const SESSION_SECRET = loadSecret();
 
 const defaults = JSON.parse(fs.readFileSync(DEFAULT_FILE, 'utf8'));
 
 // ---------- storage ----------
-function readContent() {
+function readJson(file) {
   try {
-    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch {
-    return defaults;
+    return null;
   }
 }
 
-function writeContent(content) {
-  const tmp = `${DATA_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(content, null, 2));
-  fs.renameSync(tmp, DATA_FILE); // atomic replace
+function writeJson(file, data) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  fs.renameSync(tmp, file); // atomic replace
+}
+
+const removeFile = (file) => fs.rmSync(file, { force: true });
+
+const readContent = () => readJson(DATA_FILE) ?? defaults;
+const writeContent = (content) => writeJson(DATA_FILE, content);
+
+// A draft may be half-finished (e.g. a new card without a link yet), so it is only
+// checked for shape. It is never shown publicly; publishing runs the full validation.
+function isDraftShape(draft) {
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return false;
+  return Object.entries(defaults).every(([pageKey, pageDefaults]) => {
+    const page = draft[pageKey];
+    if (!page || typeof page !== 'object') return false;
+    return Object.entries(pageDefaults).every(([field, def]) => (Array.isArray(def) ? Array.isArray(page[field]) : field in page));
+  });
 }
 
 // ---------- auth ----------
@@ -130,12 +171,30 @@ app.put('/api/content', requireAuth, (req, res) => {
   const result = sanitizeContent(req.body, defaults);
   if (result.error) return res.status(400).json({ error: result.error });
   writeContent(result.content);
+  removeFile(DRAFT_FILE);
   res.json(result.content);
 });
 
 app.post('/api/content/reset', requireAuth, (_req, res) => {
   writeContent(defaults);
+  removeFile(DRAFT_FILE);
   res.json(defaults);
+});
+
+// The editor's working copy, autosaved so unpublished changes survive restarts.
+app.get('/api/draft', requireAuth, (_req, res) => {
+  res.set('Cache-Control', 'no-store').json({ draft: readJson(DRAFT_FILE) });
+});
+
+app.put('/api/draft', requireAuth, (req, res) => {
+  if (!isDraftShape(req.body)) return res.status(400).json({ error: 'Invalid draft.' });
+  writeJson(DRAFT_FILE, req.body);
+  res.json({ ok: true });
+});
+
+app.delete('/api/draft', requireAuth, (_req, res) => {
+  removeFile(DRAFT_FILE);
+  res.json({ ok: true });
 });
 
 app.post('/api/upload', requireAuth, (req, res) => {
@@ -156,5 +215,6 @@ if (fs.existsSync(DIST_DIR)) {
 
 app.listen(PORT, () => {
   console.log(`KVS portal server running on http://localhost:${PORT}`);
+  console.log(`Saving data in ${STORAGE_DIR}`);
   if (!ADMIN_PASSWORD) console.warn('WARNING: ADMIN_PASSWORD is not set — the admin page will refuse all logins.');
 });

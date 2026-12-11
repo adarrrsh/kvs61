@@ -32,12 +32,17 @@ function sanitizeCard(card, where) {
   if (mediaType === 'youtube' ? !isYoutubeEmbed(mediaSrc) : !isMediaPath(mediaSrc))
     throw new Error(`"${title || 'Untitled'}": invalid ${mediaType === 'youtube' ? 'YouTube link' : 'media file'}`);
 
+  // Optional still image shown on a video card until it is tapped.
+  const poster = mediaType === 'video' ? String(card.poster ?? '').trim() : '';
+  if (poster && !isMediaPath(poster)) throw new Error(`"${title || 'Untitled'}": invalid cover image`);
+
   return {
     id: String(card.id ?? '').slice(0, 64) || Math.random().toString(36).slice(2),
     title,
     href,
     mediaType,
     mediaSrc,
+    ...(poster && { poster }),
     visible: card.visible !== false,
   };
 }

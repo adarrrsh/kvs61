@@ -60,3 +60,92 @@ h5 {
   height: 100%;
   width: auto;
 }
+
+/* ---------- Video cards: tap to play, then choose ---------- */
+.video-card.is-active {
+  box-shadow: 0 0 0 4px #facc15, 0 12px 30px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+
+.video-card video {
+  background: #000;
+}
+
+.play-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding-left: 0.25rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.4rem;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+  transition: transform 0.15s;
+}
+.video-card:hover .play-hint {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 2.6rem 1.2rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), transparent);
+  animation: video-actions-in 0.2s ease-out;
+}
+@keyframes video-actions-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.video-action {
+  cursor: pointer;
+  min-height: 2.75rem; /* big enough to tap on a panel */
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font: 600 0.95rem/1 'Poppins', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s, background 0.15s;
+}
+.video-action:hover {
+  background: #fef9c3;
+}
+.video-action:active {
+  transform: scale(0.95);
+}
+
+.video-close {
+  cursor: pointer;
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1rem;
+}
+.video-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}

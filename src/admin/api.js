@@ -31,6 +31,9 @@ export const api = {
   getContent: () => request('/api/content', { auth: false }),
   saveContent: (content) => request('/api/content', { method: 'PUT', body: content }),
   resetContent: () => request('/api/content/reset', { method: 'POST' }),
+  getDraft: () => request('/api/draft').then((r) => r.draft),
+  saveDraft: (content) => request('/api/draft', { method: 'PUT', body: content }),
+  clearDraft: () => request('/api/draft', { method: 'DELETE' }),
   upload: (file) => {
     const form = new FormData();
     form.append('file', file);

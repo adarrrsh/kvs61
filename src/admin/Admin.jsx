@@ -141,22 +141,46 @@ function Editor({ onLogout }) {
     [onLogout]
   );
 
+  // Open with the last working layout: the autosaved draft if there is one, else what's published.
   useEffect(() => {
-    api
-      .getContent()
-      .then((c) => {
-        contentRef.current = savedRef.current = c;
-        setContentState(c);
+    Promise.all([api.getContent(), api.getDraft()])
+      .then(([published, draft]) => {
+        savedRef.current = published;
+        const working = draft && JSON.stringify(draft) !== JSON.stringify(published) ? draft : published;
+        contentRef.current = working;
+        setContentState(working);
+        setDirty(working !== published);
       })
       .catch(handleError);
   }, [handleError]);
 
+  // Autosave the working copy to the server's disk shortly after every change,
+  // so nothing is lost if the browser closes or the server restarts.
+  const [draftState, setDraftState] = useState('idle'); // idle | pending | saved | error
+  const draftSeq = useRef(0);
   useEffect(() => {
-    if (!dirty) return;
+    if (!content || activeId) return; // wait until a drag finishes
+    const seq = ++draftSeq.current;
+    setDraftState(dirty ? 'pending' : 'idle');
+    const t = setTimeout(async () => {
+      try {
+        if (dirty) await api.saveDraft(content);
+        else await api.clearDraft();
+        if (seq === draftSeq.current) setDraftState(dirty ? 'saved' : 'idle');
+      } catch (err) {
+        if (seq === draftSeq.current) setDraftState('error');
+        if (err instanceof AuthError) handleError(err);
+      }
+    }, 600);
+    return () => clearTimeout(t);
+  }, [content, dirty, activeId, handleError]);
+
+  useEffect(() => {
+    if (draftState !== 'pending' && draftState !== 'error') return;
     const warn = (e) => e.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  }, [draftState]);
 
   /* ---- state changes with undo history ---- */
 
@@ -455,7 +479,15 @@ function Editor({ onLogout }) {
           {status.text ? (
             <span className={`text-sm ${status.type === 'error' ? 'text-red-300' : 'text-emerald-300'}`}>{status.text}</span>
           ) : (
-            dirty && <span className="text-sm text-amber-300">● Unsaved changes</span>
+            dirty && (
+              <span className={`text-sm ${draftState === 'error' ? 'text-red-300' : 'text-amber-300'}`}>
+                {draftState === 'error'
+                  ? '● Draft not saved — check the server'
+                  : draftState === 'saved'
+                    ? '● Draft saved — click Save to publish'
+                    : '● Saving draft…'}
+              </span>
+            )
           )}
           <a href={`#${page.route}`} target="_blank" rel="noreferrer" className={`${btn} text-slate-200 hover:bg-slate-800`}>
             View live ↗
